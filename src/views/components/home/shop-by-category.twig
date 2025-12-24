@@ -1,0 +1,46 @@
+    <style>
+        .theme_slider_category .slide--cat-entry
+        {
+            height: 200px;
+            background-color: transparent !important;
+            border:none;
+        }
+        .theme_slider_category .slide--cat-entry h2
+        {
+            font-family: "Cairo", sans-serif;
+            color: #f8dcbf;
+        }
+        @media (max-width: 768px) 
+        {
+        .theme_slider_category
+        {
+            width: 41% !important;
+        }
+        }
+    </style>
+<section class="s-block s-block--categories">
+    <div class="container">
+      <salla-slider  
+        type="carousel"
+        controls-outer
+        show-controls="{{ component.show_controls ? 'true' : 'false'}}" 
+        id="main-links-{{ position }}">
+          <div slot="items">
+              {% if component.collection %}
+                {% for cat in component.collection %}
+                    <div class="swiper-slide slide--one-sixth theme_slider_category">
+                        <a href="{{ cat.url }}" class="slide--cat-entry">
+                            {% if cat.image %}
+                              <img src="{{ cat.image }}" class="w-40 h-40 object-cover rounded-full mb-2.5" width="64" height="64" />
+                            {% else %}
+
+                            {% endif %}
+                            <h2>{{ cat.string }}</h2>
+                        </a>
+                    </div>
+                {% endfor %}
+              {% endif %}
+          </div>
+      </salla-slider>
+    </div>
+</section> 
